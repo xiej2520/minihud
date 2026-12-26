@@ -714,8 +714,8 @@ public class RenderHandler implements IRenderer
                 BlockPos treasure = dolphin.getTreasurePos();
                 int moistness = dolphin.getMoistness();
                 String drying = moistness >= 2400 ? "" :
-                                (moistness > 0 ? String.format("%s%s remains%s", GuiBase.TXT_YELLOW, String.format("%d:%02d", moistness / 60, moistness % 60), GuiBase.TXT_RST) :
-                                                 String.format("%s%s elapsed%s", GuiBase.TXT_RED, String.format("%d:%02d", -moistness / 60, -moistness % 60), GuiBase.TXT_RST));
+                                (moistness > 0 ? String.format("%s%s remains%s", GuiBase.TXT_YELLOW, MiscUtils.formatTicks(moistness), GuiBase.TXT_RST) :
+                                                 String.format("%s%s elapsed%s", GuiBase.TXT_RED, MiscUtils.formatTicks(-moistness), GuiBase.TXT_RST));
 
                 if (treasure.equals(BlockPos.ORIGIN) == false)
                 {

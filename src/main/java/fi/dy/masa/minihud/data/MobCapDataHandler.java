@@ -152,14 +152,14 @@ public class MobCapDataHandler
                 int divisor = 17 * 17;
                 long worldTime = world.getTime();
 
-                for (Object2IntMap.Entry<EntityCategory> entry : world.getMobCountsByCategory().object2IntEntrySet())
+                // The map only nonempty categories, go through all of them.
+                Object2IntMap<EntityCategory> counts = world.getMobCountsByCategory();
+
+                for (EntityCategoryWrapper type : ENTITY_CATEGORIES)
                 {
-                    EntityCategoryWrapper category = EntityCategoryWrapper.fromVanillaCategory(entry.getKey());
-                    if (category != null)
-                    {
-                        int cap = entry.getKey().getSpawnCap() * spawnableChunks / divisor;
-                        data[category.ordinal()].setCurrentAndCap(entry.getIntValue(), cap);
-                    }
+                    EntityCategory category = type.getVanillaCategory();
+                    int cap = category.getSpawnCap() * spawnableChunks / divisor;
+                    data[type.ordinal()].setCurrentAndCap(counts.getInt(category), cap);
                 }
 
                 this.mc.execute(() -> {
