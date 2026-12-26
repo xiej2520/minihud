@@ -1,6 +1,7 @@
 package fi.dy.masa.minihud.util;
 
 import java.util.HashMap;
+import java.util.Locale;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import fi.dy.masa.minihud.config.StructureToggle;
@@ -34,10 +35,20 @@ public enum StructureType
     {
         if (STRUCTURE_ID_TO_TYPE.isEmpty())
         {
-            VALUES.forEach(st -> st.structureIds.forEach(i -> STRUCTURE_ID_TO_TYPE.put(i, st)));
+            VALUES.forEach(st -> st.structureIds.forEach(i -> STRUCTURE_ID_TO_TYPE.put(i.toLowerCase(Locale.ROOT), st)));
         }
 
-        return STRUCTURE_ID_TO_TYPE.getOrDefault(id, UNKNOWN);
+        // pre-1.16 structure starts are StructureFeature#getName() "Village", used in singleplayer.
+        // Servers send registry ids in NBT "minecraft:village". In 1.16+ both are lowercase,
+        // with/without namespace.
+        String name = id.toLowerCase(Locale.ROOT);
+
+        if (name.startsWith("minecraft:"))
+        {
+            name = name.substring("minecraft:".length());
+        }
+
+        return STRUCTURE_ID_TO_TYPE.getOrDefault(name, UNKNOWN);
     }
 
     private final StructureToggle toggle;
