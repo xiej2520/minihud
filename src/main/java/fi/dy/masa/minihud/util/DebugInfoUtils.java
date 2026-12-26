@@ -35,8 +35,6 @@ import fi.dy.masa.minihud.mixin.IMixinEntityNavigation;
 
 public class DebugInfoUtils
 {
-    private static boolean neighborUpdateEnabled;
-    private static boolean pathfindingEnabled;
     private static int tickCounter;
     private static final Map<Entity, Path> OLD_PATHS = new MapMaker().weakKeys().weakValues().makeMap();
 
@@ -136,7 +134,7 @@ public class DebugInfoUtils
     {
         // This will only work in single player...
         // We are catching updates from the server world, and adding them to the debug renderer directly
-        if (neighborUpdateEnabled && world.isClient == false)
+        if (RendererToggle.DEBUG_NEIGHBOR_UPDATES.getBooleanValue() && world.isClient == false)
         {
             MinecraftClient mc = MinecraftClient.getInstance();
             mc.execute(() -> ((NeighborUpdateDebugRenderer) mc.debugRenderer.neighborUpdateDebugRenderer).addNeighborUpdate(world.getTime(), pos.toImmutable()));
@@ -148,7 +146,7 @@ public class DebugInfoUtils
         MinecraftClient mc = MinecraftClient.getInstance();
 
         // Send the custom packet with the Path data, if that debug renderer is enabled
-        if (pathfindingEnabled && mc.world != null && ++tickCounter >= 10)
+        if (RendererToggle.DEBUG_PATH_FINDING.getBooleanValue() && mc.world != null && ++tickCounter >= 10)
         {
             tickCounter = 0;
             ServerWorld world = server.getWorld(mc.world.dimension.getType());
@@ -217,15 +215,7 @@ public class DebugInfoUtils
 
     public static void toggleDebugRenderer(IConfigBoolean config)
     {
-        if (config == RendererToggle.DEBUG_NEIGHBOR_UPDATES)
-        {
-            neighborUpdateEnabled = config.getBooleanValue();
-        }
-        else if (config == RendererToggle.DEBUG_PATH_FINDING)
-        {
-            pathfindingEnabled = config.getBooleanValue();
-        }
-        else if (config == RendererToggle.DEBUG_CHUNK_BORDER)
+        if (config == RendererToggle.DEBUG_CHUNK_BORDER)
         {
             boolean enabled = MinecraftClient.getInstance().debugRenderer.toggleShowChunkBorder();
             debugWarn(enabled ? "debug.chunk_boundaries.on" : "debug.chunk_boundaries.off");
@@ -237,6 +227,27 @@ public class DebugInfoUtils
         else if (config == RendererToggle.DEBUG_CHUNK_OCCLUSION)
         {
             MinecraftClient.getInstance().debugChunkOcculsion = config.getBooleanValue();
+        }
+    }
+
+    public static void enableSavedDebugRenderers()
+    {
+        MinecraftClient mc = MinecraftClient.getInstance();
+
+        // There is no getter for the chunk border state, only this toggle that returns the new state
+        if (RendererToggle.DEBUG_CHUNK_BORDER.getBooleanValue() && mc.debugRenderer.toggleShowChunkBorder() == false)
+        {
+            mc.debugRenderer.toggleShowChunkBorder();
+        }
+
+        if (RendererToggle.DEBUG_CHUNK_INFO.getBooleanValue())
+        {
+            mc.debugChunkInfo = true;
+        }
+
+        if (RendererToggle.DEBUG_CHUNK_OCCLUSION.getBooleanValue())
+        {
+            mc.debugChunkOcculsion = true;
         }
     }
 

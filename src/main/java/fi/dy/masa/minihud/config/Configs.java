@@ -28,6 +28,7 @@ import fi.dy.masa.minihud.renderer.OverlayRendererLightLevel;
 import fi.dy.masa.minihud.renderer.OverlayRendererSlimeChunks;
 import fi.dy.masa.minihud.renderer.OverlayRendererStructures;
 import fi.dy.masa.minihud.util.BlockGridMode;
+import fi.dy.masa.minihud.util.DebugInfoUtils;
 import fi.dy.masa.minihud.util.LightLevelMarkerMode;
 import fi.dy.masa.minihud.util.LightLevelNumberMode;
 import fi.dy.masa.minihud.util.LightLevelRenderCondition;
@@ -324,6 +325,7 @@ public class Configs implements IConfigHandler
             OverlayRendererLightLevel.INSTANCE.setRenderThrough(Configs.Generic.LIGHT_LEVEL_RENDER_THROUGH.getBooleanValue());
             OverlayRendererStructures.INSTANCE.setRenderThrough(Configs.Generic.STRUCTURES_RENDER_THROUGH.getBooleanValue());
             OverlayRendererSlimeChunks.INSTANCE.setRenderThrough(Configs.Generic.SLIME_CHUNK_RENDER_THROUGH.getBooleanValue());
+            DebugInfoUtils.enableSavedDebugRenderers();
         }
     }
 

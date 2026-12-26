@@ -42,7 +42,7 @@ public class OverlayRendererBeaconRange extends BaseBlockRangeOverlay<BeaconBloc
         double minY = y - range;
         double minZ = z - range;
         double maxX = x + range + 1;
-        double maxY = this.getTopYOverTerrain(world, pos, range);
+        double maxY = this.getTopYOverTerrain(world, pos, range) - cameraPos.y;
         double maxZ = z + range + 1;
 
         fi.dy.masa.malilib.render.RenderUtils.drawBoxAllSidesBatchedQuads(minX, minY, minZ, maxX, maxY, maxZ, color, BUFFER_1);
