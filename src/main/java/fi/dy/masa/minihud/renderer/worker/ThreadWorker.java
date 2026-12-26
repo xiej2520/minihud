@@ -1,7 +1,5 @@
 package fi.dy.masa.minihud.renderer.worker;
 
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.util.crash.CrashReport;
 import fi.dy.masa.minihud.MiniHUD;
 import fi.dy.masa.minihud.util.DataStorage;
 
@@ -30,9 +28,7 @@ public class ThreadWorker implements Runnable
             }
             catch (Throwable throwable)
             {
-                CrashReport crashreport = CrashReport.create(throwable, "MiniHUD worker thread");
-                MinecraftClient.getInstance().addDetailsToCrashReport(crashreport);
-                return;
+                MiniHUD.logger.error("Exception in a worker thread task", throwable);
             }
         }
     }
