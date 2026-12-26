@@ -51,6 +51,12 @@ public class ShapeEllipsoidSpawn extends ShapeSpawnSphere
     }
 
     @Override
+    protected double getTotalRadius()
+    {
+        return Math.max(this.getRadius(), Math.max(this.radiusY, this.radiusZ));
+    }
+
+    @Override
     protected SphereUtils.RingPositionTest getPositionTest()
     {
         return this::isPositionOnOrInsideEllipsoidRing;

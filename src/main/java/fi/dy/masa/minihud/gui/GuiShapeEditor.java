@@ -149,7 +149,6 @@ public class GuiShapeEditor extends GuiRenderLayerEditBase
                     this.addButton(button, (btn, mbtn) -> this.toggleUseQuadrants(shape, button));
                 }
 
-                this.createLayerEditControls(146, 162, this.getLayerRange());
                 break;
             }
 
@@ -160,14 +159,12 @@ public class GuiShapeEditor extends GuiRenderLayerEditBase
                 this.createShapeEditorElementIntField(x + 150, y + 36, shape::getHeight, shape::setHeight, "minihud.gui.label.height_colon", true);
                 this.createDirectionButton(x + 230, y + 36, shape::getMainAxis, shape::setMainAxis, "minihud.gui.label.shape.circle.main_axis_colon");
                 this.createRenderTypeButton(renderTypeX, renderTypeY, this.shape::getRenderType, this.shape::setRenderType, "minihud.gui.label.shape.render_type_colon");
-                this.createLayerEditControls(146, 162, this.getLayerRange());
                 break;
             }
 
             case SPHERE_BLOCKY:
                 this.createShapeEditorElementsSphereBase(x, y, true);
                 this.createRenderTypeButton(renderTypeX, renderTypeY, this.shape::getRenderType, this.shape::setRenderType, "minihud.gui.label.shape.render_type_colon");
-                this.createLayerEditControls(146, 162, this.getLayerRange());
                 break;
 
             case ELLIPSOID_SPAWN:
@@ -177,7 +174,6 @@ public class GuiShapeEditor extends GuiRenderLayerEditBase
                 this.createShapeEditorElementDoubleField(x + 150, y + 36, shape::getRadiusY, shape::setRadiusY, "minihud.gui.label.radius_y_colon", true);
                 this.createShapeEditorElementDoubleField(x + 220, y + 36, shape::getRadiusZ, shape::setRadiusZ, "minihud.gui.label.radius_z_colon", true);
                 this.createRenderTypeButton(renderTypeX, renderTypeY, this.shape::getRenderType, this.shape::setRenderType, "minihud.gui.label.shape.render_type_colon");
-                this.createLayerEditControls(146, 162, this.getLayerRange());
                 break;
             }
 
@@ -188,7 +184,6 @@ public class GuiShapeEditor extends GuiRenderLayerEditBase
                 this.createShapeEditorElementDoubleField(x + 150, y + 36, shape::getTopTrim, shape::setTopTrim, "minihud.gui.label.clip_top_colon", true);
                 this.createShapeEditorElementDoubleField(x + 220, y + 36, shape::getBottomTrim, shape::setBottomTrim, "minihud.gui.label.clip_bottom_colon", true);
                 this.createRenderTypeButton(renderTypeX, renderTypeY, this.shape::getRenderType, this.shape::setRenderType, "minihud.gui.label.shape.render_type_colon");
-                this.createLayerEditControls(146, 162, this.getLayerRange());
                 break;
             }
         }
